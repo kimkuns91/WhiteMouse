@@ -1,7 +1,7 @@
 import React, { useMemo, useRef } from 'react';
-import ReactQuill from 'react-quill';
+import ReactQuill from 'react-quill-new';
 import TextareaAutosize from 'react-textarea-autosize';
-import 'react-quill/dist/quill.snow.css';
+import 'react-quill-new/dist/quill.snow.css';
 import './TextEditor.css'
 import { useNavigate } from 'react-router-dom';
 
