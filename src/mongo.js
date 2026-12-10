@@ -6,11 +6,7 @@ const { MONGO_PASSWORD, MONGO_CLUSTER, MONGO_USER, MONGO_DBNAME } = require('./c
 
 const MONGO_URL = `mongodb+srv://${MONGO_USER}:${MONGO_PASSWORD}@${MONGO_CLUSTER}/${MONGO_DBNAME}?retryWrites=true&w=majority`
 
-const client = mongoose.connect(MONGO_URL, {
-  // @ts-ignore
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-})
+const client = mongoose.connect(MONGO_URL)
 
 async function connectToDatabase() {
   try {

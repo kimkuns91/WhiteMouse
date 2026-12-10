@@ -1,16 +1,11 @@
 const { CHATGPT_API_KEY } = require('../common')
 
-const { Configuration, OpenAIApi } = require('openai');
-
-const configuration = new Configuration({
-    apiKey: CHATGPT_API_KEY,
-})
+const OpenAI = require('openai');
 
 exports.chatAi = async (req, res) => {
     const { chat } = req.body
-    const openai = new OpenAIApi(configuration)
-    
-    await openai.createChatCompletion({
+    const openai = new OpenAI({ apiKey: CHATGPT_API_KEY })
+    await openai.chat.completions.create({
         model: 'gpt-3.5-turbo',
         messages : [{
             role: 'user', 
@@ -18,8 +13,8 @@ exports.chatAi = async (req, res) => {
         }],
     })
     .then(result => {
-        console.log(result.data.choices[0].message)
-        res.json(result.data.choices[0].message)
+        console.log(result.choices[0].message)
+        res.json(result.choices[0].message)
     }
     ).catch(err => console.error('Error calling ChatGPT API:', err))
 }
